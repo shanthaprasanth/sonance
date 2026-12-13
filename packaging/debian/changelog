@@ -1,0 +1,6 @@
+sonance (0.3.0-1) unstable; urgency=medium
+
+  * Initial Debian packaging.
+  * Sonance 0.3.0: PipeWire audio enhancement with EasyEffects backend.
+
+ -- Sonance maintainer <maintainer@example.com>  Sun, 13 Dec 2026 00:00:00 +0000

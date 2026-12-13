@@ -1,0 +1,55 @@
+# Sonance Arch Linux PKGBUILD
+#
+# Build and install:
+#   cd packaging/arch
+#   makepkg -si
+#
+# Status: AUR-ready structure provided. Not yet published to the AUR.
+# The source tarball is fetched from a GitHub release; once a release exists,
+# replace sha256sums with the real checksum of the release tarball.
+#
+# Dependencies (runtime): python, python-pyside6, easyeffects, lsp-plugins,
+# calf, pipewire, wireplumber, pipewire-pulse, libnotify (optional)
+
+pkgname=sonance
+pkgver=0.3.0
+pkgrel=1
+pkgdesc="Premium Linux Audio Enhancement — independent PipeWire DSP enhancement"
+arch=('x86_64' 'aarch64')
+url="https://github.com/shanthaprasanth/sonance"
+license=('MIT')
+depends=('python' 'python-pyside6' 'easyeffects' 'lsp-plugins' 'calf'
+         'pipewire' 'wireplumber' 'pipewire-pulse')
+optdepends=('libnotify: desktop notifications'
+            'ttf-inter: UI font')
+makedepends=('gcc' 'python')
+source=("https://github.com/shanthaprasanth/sonance/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('SKIP')  # fill in the real checksum after the first release
+
+prepare() {
+    cd "sonance-${pkgver}"
+}
+
+build() {
+    cd "sonance-${pkgver}"
+    g++ -O2 -o launcher/sonance launcher/sonance.cpp \
+        $(python3-config --includes) \
+        $(python3-config --ldflags --embed)
+}
+
+package() {
+    cd "sonance-${pkgver}"
+
+    # Application files
+    install -d "$pkgdir/usr/lib/sonance"
+    cp -r main.py audio core ui profiles assets "$pkgdir/usr/lib/sonance/"
+
+    # Native launcher
+    install -Dm755 launcher/sonance "$pkgdir/usr/bin/sonance"
+
+    # Desktop file and icon
+    install -Dm644 sonance.desktop \
+        "$pkgdir/usr/share/applications/sonance.desktop"
+    install -Dm644 assets/sonance.svg \
+        "$pkgdir/usr/share/icons/hicolor/scalable/apps/sonance.svg"
+}

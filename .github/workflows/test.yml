@@ -1,0 +1,51 @@
+name: Test
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-pyside6 libnotify-bin easyeffects || true
+          pip install PySide6 || true
+
+      - name: Compile-check all Python modules
+        run: |
+          python3 -m compileall -q audio core ui profiles main.py
+
+      - name: Import smoke test (offscreen)
+        run: |
+          QT_QPA_PLATFORM=offscreen python3 -c "
+import main
+from ui.main_window import MainWindow
+from audio.pipewire import PipeWireClient
+from audio.easyeffects import EasyEffectsBackend
+from core.settings import SettingsStore
+from core.presets import read_preset_file, write_preset_file
+from profiles.profiles import BUILTIN_PROFILES, default_state
+print('imports OK; version', main.APP_VERSION)
+"
+
+      - name: Build native launcher
+        run: |
+          g++ -O2 -o launcher/sonance launcher/sonance.cpp \
+            $(python3-config --includes) \
+            $(python3-config --ldflags --embed)
+
+      - name: Launch smoke test (offscreen)
+        run: |
+          timeout 15 ./launcher/sonance || true

@@ -1,0 +1,57 @@
+# Byte-compiled / optimized Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Launcher binary (build artifact — rebuilt from launcher/sonance.cpp)
+launcher/sonance
+*.o
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# User settings and presets (live outside the project under XDG dirs)
+# Never commit personal audio state, presets or credentials.
+settings.json
+*.settings.json
+.sonance-*
+.easyeffectsrc-*
+
+# Environment files
+.env
+.env.local
+
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Packaging output
+build/
+dist/
+pkg/
+*.deb
+*.rpm
+*.AppImage
+*.appimage
+*.flatpak
+*.refappdir
+xdg-app-dir/
+appdir/
+
+# Desktop file generated at install time (the shipped one is committed)
+# sonance.desktop  <-- intentionally NOT ignored; the shipped file is tracked

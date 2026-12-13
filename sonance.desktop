@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Sonance
+GenericName=Audio Enhancement
+Comment=Independent PipeWire audio enhancement
+Exec=sonance
+Icon=sonance
+Terminal=false
+Categories=AudioVideo;Audio;
+StartupNotify=true
+Keywords=audio;equalizer;pipewire;easyeffects;sonance;

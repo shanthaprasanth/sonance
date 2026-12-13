@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# AppRun for the Sonance AppImage.
+# Resolves the application directory relative to this script so the bundle is
+# relocatable, then launches the native launcher.
+SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export PYTHONPATH="$SELF_DIR/usr/lib/sonance${PYTHONPATH:+:$PYTHONPATH}"
+export SONANCE_APP_DIR="$SELF_DIR/usr/lib/sonance"
+exec "$SELF_DIR/usr/bin/sonance" "$@"

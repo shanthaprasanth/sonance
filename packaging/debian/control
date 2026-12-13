@@ -1,0 +1,25 @@
+Source: sonance
+Section: sound
+Priority: optional
+Maintainer: Sonance maintainer <maintainer@example.com>
+Build-Depends: debhelper (>= 12), gcc, python3-dev, python3-pyside6
+Build-Depends-Indep: 
+Standards-Version: 4.6.0
+Homepage: https://github.com/shanthaprasanth/sonance
+Vcs-Git: https://github.com/shanthaprasanth/sonance.git
+Vcs-Browser: https://github.com/shanthaprasanth/sonance
+
+Package: sonance
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, python3, python3-pyside6,
+         easyeffects, lsp-plugins, calf, pipewire, wireplumber, pipewire-pulse
+Recommends: libnotify-bin, ttf-inter
+Description: Premium Linux Audio Enhancement
+ Sonance is an independent PipeWire DSP enhancement for Linux. It generates
+ an EasyEffects output preset from your chosen profile and equalizer settings
+ and routes audio through a 10-band equalizer, bass enhancer and peak limiter.
+ Volume and output-device control go to PipeWire through pactl and are capped
+ at 100 percent.
+ .
+ Processing requires EasyEffects plus the lsp-plugins and calf LV2 plugins.
+ Volume and device controls work without EasyEffects.

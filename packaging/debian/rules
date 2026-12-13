@@ -1,0 +1,19 @@
+#!/usr/bin/make -f
+# See debhelper(7) (uncomment to enable)
+# output every command that modifies files on the build system.
+#export DH_VERBOSE = 1
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	g++ -O2 -o launcher/sonance launcher/sonance.cpp \
+		$$(python3-config --includes) \
+		$$(python3-config --ldflags --embed)
+
+override_dh_auto_install:
+	install -d debian/sonance/usr/lib/sonance
+	cp -r main.py audio core ui profiles assets debian/sonance/usr/lib/sonance/
+	install -Dm755 launcher/sonance debian/sonance/usr/bin/sonance
+	install -Dm644 sonance.desktop debian/sonance/usr/share/applications/sonance.desktop
+	install -Dm644 assets/sonance.svg debian/sonance/usr/share/icons/hicolor/scalable/apps/sonance.svg

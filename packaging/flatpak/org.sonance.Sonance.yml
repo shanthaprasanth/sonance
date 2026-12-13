@@ -1,0 +1,55 @@
+# Sonance Flatpak manifest
+#
+# Build locally:
+#   flatpak-builder --install --user --force-clean builddir org.sonance.Sonance.yml
+#
+# Run:
+#   flatpak run org.sonance.Sonance
+#
+# Status: manifest provided. Not yet published to Flathub.
+#
+# Notes:
+# - The sandbox accesses the session PipeWire socket and the user's
+#   EasyEffects configuration so audio processing works inside Flatpak.
+# - PipeWire, EasyEffects and the LV2 plugins are bundled inside the Flatpak;
+#   they are NOT taken from the host system.
+
+id: org.sonance.Sonance
+runtime: org.freedesktop.Platform
+runtime-version: "6.8"
+sdk: org.freedesktop.Sdk
+command: sonance
+finish-args: |
+  --share=network
+  --socket=pipewire
+  --socket=wayland
+  --socket=x11
+  --session-bus
+  --device=dri
+  --talk-name=org.freedesktop.Flatpak.Service
+  --talk-name=org.freedesktop.Notifications
+  --talk-name=org.freedesktop.portal.Desktop
+  --filesystem=xdg-config/easyeffects
+  --filesystem=xdg-data/easyeffects
+  --filesystem=~/.config/aegis-audio:create
+modules:
+  - name: python3
+    buildsystem: simple
+    build-commands:
+      - echo "python3 provided by runtime"
+    sources: []
+  - name: sonance
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 launcher/sonance /app/bin/sonance
+      - install -Dm644 main.py /app/lib/sonance/main.py
+      - install -Dm644 sonance.desktop /app/share/applications/org.sonance.Sonance.desktop
+      - install -Dm644 assets/sonance.svg /app/share/icons/hicolor/scalable/apps/org.sonance.Sonance.svg
+      - mkdir -p /app/lib/sonance/audio /app/lib/sonance/core /app/lib/sonance/ui /app/lib/sonance/profiles
+      - cp -r audio/* /app/lib/sonance/audio/
+      - cp -r core/* /app/lib/sonance/core/
+      - cp -r ui/* /app/lib/sonance/ui/
+      - cp -r profiles/* /app/lib/sonance/profiles/
+    sources:
+      - type: dir
+        path: .
