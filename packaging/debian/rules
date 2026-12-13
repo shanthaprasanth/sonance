@@ -14,6 +14,10 @@ override_dh_auto_build:
 override_dh_auto_install:
 	install -d debian/sonance/usr/lib/sonance
 	cp -r main.py audio core ui profiles assets debian/sonance/usr/lib/sonance/
-	install -Dm755 launcher/sonance debian/sonance/usr/bin/sonance
+	install -d debian/sonance/usr/lib/sonance/launcher
+	install -Dm755 launcher/sonance debian/sonance/usr/lib/sonance/launcher/sonance
+	# symlink on PATH -> launcher (launcher resolves main.py relative to itself)
+	install -d debian/sonance/usr/bin
+	ln -sf /usr/lib/sonance/launcher/sonance debian/sonance/usr/bin/sonance
 	install -Dm644 sonance.desktop debian/sonance/usr/share/applications/sonance.desktop
 	install -Dm644 assets/sonance.svg debian/sonance/usr/share/icons/hicolor/scalable/apps/sonance.svg

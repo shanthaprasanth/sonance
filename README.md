@@ -186,41 +186,77 @@ in the GitHub Releases page or a community repository.**
 
 ## Installation
 
-### Option 1 — AppImage (recommended, distribution-independent)
+### Option 1 — User-local install script (recommended, no root required)
 
-1. Download the latest `sonance-<version>-x86_64.AppImage` from the
-   [Releases](https://github.com/shanthaprasanth/sonance/releases) page.
-2. Make it executable:
+This is the simplest way to install Sonance on any Linux distribution. It
+installs to your home directory (`~/.local`) and requires no root access.
 
-   ```bash
-   chmod +x sonance-*.AppImage
-   ```
-3. Run it:
+```bash
+# 1. Clone the repository
+git clone https://github.com/shanthaprasanth/sonance.git
+cd sonance
 
-   ```bash
-   ./sonance-*.AppImage
-   ```
+# 2. Run the installer
+./install.sh
+```
+
+The installer:
+
+- Copies the application to `~/.local/share/sonance/`
+- Builds and installs the `sonance` command to `~/.local/bin/sonance` (on PATH)
+- Installs the desktop entry to `~/.local/share/applications/sonance.desktop`
+- Installs the icon to `~/.local/share/icons/hicolor/scalable/apps/sonance.svg`
+- Checks for required dependencies (PySide6, easyeffects, pactl)
+- Is safe to run more than once
+- Never touches user settings or presets
+
+After installation:
+
+```bash
+# Launch from any terminal, any directory:
+sonance
+
+# Launch from your desktop environment's application menu:
+# Look for "Sonance" under Audio & Video
+```
+
+To uninstall:
+
+```bash
+./uninstall.sh
+```
+
+User settings and presets under `~/.config/aegis-audio/` are preserved by the
+uninstaller.
+
+> If `sonance` is not found in a new terminal, open a new shell or add
+> `export PATH="$HOME/.local/bin:$PATH"` to your `~/.bashrc` or `~/.zshrc`.
+
+### Option 2 — AppImage (distribution-independent, no installation)
+
+Download the latest `sonance-<version>-x86_64.AppImage` from the
+[Releases](https://github.com/shanthaprasanth/sonance/releases) page.
+
+```bash
+chmod +x sonance-*.AppImage
+./sonance-*.AppImage
+```
 
 No installation, compilation or Python setup is required. The AppImage bundles
 the Python runtime and Qt libraries. It does **not** bundle PipeWire,
 EasyEffects or WirePlumber — those must be installed on your system first
 (see [Dependencies](#dependencies)).
 
-To add an application menu entry, copy the shipped `sonance.desktop` to
-`~/.local/share/applications/` and point its `Exec` at the AppImage.
+> AppImage packages are built in CI but **not yet published**. Check the
+> Releases page for availability.
 
-### Option 2 — Flatpak
+### Option 3 — Flatpak
 
 The repository ships `org.sonance.Sonance.yml`, a Flatpak manifest. Build and
 install locally:
 
 ```bash
 flatpak-builder --install --user --force-clean builddir org.sonance.Sonance.yml
-```
-
-Then launch:
-
-```bash
 flatpak run org.sonance.Sonance
 ```
 
@@ -231,12 +267,12 @@ audio privileges.
 > Flatpak packages are **not yet published to Flathub**. Use the manifest to
 > build locally, or wait for the Flathub submission.
 
-### Option 3 — Arch Linux / CachyOS (PKGBUILD)
+### Option 4 — Arch Linux / CachyOS (PKGBUILD)
 
 The `packaging/arch/PKGBUILD` builds Sonance from source and installs the
-native launcher, Python package, desktop file and icon. Dependencies are
-declared in the PKGBUILD (`python-pyside6`, `easyeffects`, `lsp-plugins`,
-`calf`, `pipewire`, `wireplumber`).
+native launcher, Python package, desktop file and icon. The `sonance` command
+is installed to `/usr/bin/sonance` and the desktop entry to
+`/usr/share/applications/sonance.desktop`.
 
 ```bash
 # Build and install with makepkg
@@ -244,21 +280,25 @@ cd packaging/arch
 makepkg -si
 ```
 
+Dependencies are declared in the PKGBUILD (`python-pyside6`, `easyeffects`,
+`lsp-plugins`, `calf`, `pipewire`, `wireplumber`).
+
 This is AUR-ready structure but is **not yet published to the AUR**.
 
-### Option 4 — Debian / Ubuntu (.deb)
+### Option 5 — Debian / Ubuntu (.deb)
 
-Planned. No validated `.deb` is available yet. When one is released, install
-with:
+Planned. No validated `.deb` is available yet. Packaging files are in
+`packaging/debian/`. When a `.deb` is released, install with:
 
 ```bash
 sudo apt install ./sonance_<version>_amd64.deb
 ```
 
-### Option 5 — Fedora / openSUSE (.rpm)
+### Option 6 — Fedora / openSUSE (.rpm)
 
-Planned. No validated RPM is available yet. When one is released, install with
-`dnf` (Fedora) or `zypper` (openSUSE) respectively.
+Planned. No validated RPM is available yet. Packaging files are in
+`packaging/fedora/`. When an RPM is released, install with `dnf` (Fedora) or
+`zypper` (openSUSE) respectively.
 
 ---
 
@@ -276,8 +316,16 @@ python3 main.py                              # normal desktop run
 Or use the compiled native launcher:
 
 ```bash
-make launcher
+g++ -O2 -o launcher/sonance launcher/sonance.cpp \
+    $(python3-config --includes) \
+    $(python3-config --ldflags --embed)
 ./launcher/sonance
+```
+
+For a user-local installation (same as end users), run:
+
+```bash
+./install.sh
 ```
 
 ### Building the native launcher

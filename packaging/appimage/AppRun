@@ -5,4 +5,4 @@
 SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export PYTHONPATH="$SELF_DIR/usr/lib/sonance${PYTHONPATH:+:$PYTHONPATH}"
 export SONANCE_APP_DIR="$SELF_DIR/usr/lib/sonance"
-exec "$SELF_DIR/usr/bin/sonance" "$@"
+exec "$SELF_DIR/usr/lib/sonance/launcher/sonance" "$@"

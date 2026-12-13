@@ -40,12 +40,17 @@ build() {
 package() {
     cd "sonance-${pkgver}"
 
-    # Application files
+    # Application files (Python modules + assets)
     install -d "$pkgdir/usr/lib/sonance"
     cp -r main.py audio core ui profiles assets "$pkgdir/usr/lib/sonance/"
 
-    # Native launcher
-    install -Dm755 launcher/sonance "$pkgdir/usr/bin/sonance"
+    # Native launcher lives next to main.py so it can resolve main.py at runtime.
+    install -d "$pkgdir/usr/lib/sonance/launcher"
+    install -Dm755 launcher/sonance "$pkgdir/usr/lib/sonance/launcher/sonance"
+
+    # symlink on PATH -> launcher (launcher resolves main.py relative to itself)
+    install -d "$pkgdir/usr/bin"
+    ln -s /usr/lib/sonance/launcher/sonance "$pkgdir/usr/bin/sonance"
 
     # Desktop file and icon
     install -Dm644 sonance.desktop \

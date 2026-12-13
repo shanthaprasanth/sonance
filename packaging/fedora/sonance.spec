@@ -39,7 +39,12 @@ g++ -O2 -o launcher/sonance launcher/sonance.cpp \
 install -d %{buildroot}%{_libdir}/sonance
 cp -r main.py audio core ui profiles assets %{buildroot}%{_libdir}/sonance/
 
-install -Dm755 launcher/sonance %{buildroot}%{_bindir}/sonance
+install -d %{buildroot}%{_libdir}/sonance/launcher
+install -Dm755 launcher/sonance %{buildroot}%{_libdir}/sonance/launcher/sonance
+
+# symlink on PATH -> launcher (launcher resolves main.py relative to itself)
+install -d %{buildroot}%{_bindir}
+ln -sf %{_libdir}/sonance/launcher/sonance %{buildroot}%{_bindir}/sonance
 
 install -Dm644 sonance.desktop %{buildroot}%{_datadir}/applications/sonance.desktop
 install -Dm644 assets/sonance.svg %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/sonance.svg

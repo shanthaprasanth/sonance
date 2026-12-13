@@ -38,15 +38,19 @@ fi
 
 # --- clean AppDir ------------------------------------------------------------
 rm -rf "$APPDIR"
-mkdir -p "$APPDIR/usr/bin" "$APPDIR/usr/lib/sonance" \
+mkdir -p "$APPDIR/usr/lib/sonance" \
+         "$APPDIR/usr/bin" \
          "$APPDIR/usr/share/applications" \
          "$APPDIR/usr/share/icons/hicolor/scalable/apps"
 
 # --- copy application --------------------------------------------------------
 cp main.py audio core ui profiles assets "$APPDIR/usr/lib/sonance/"
-g++ -O2 -o "$APPDIR/usr/bin/sonance" launcher/sonance.cpp \
+g++ -O2 -o "$APPDIR/usr/lib/sonance/launcher/sonance" launcher/sonance.cpp \
     $(python3-config --includes) \
     $(python3-config --ldflags --embed)
+
+# symlink on PATH -> launcher (launcher resolves main.py relative to itself)
+ln -sf /usr/lib/sonance/launcher/sonance "$APPDIR/usr/bin/sonance"
 
 cp sonance.desktop "$APPDIR/usr/share/applications/sonance.desktop"
 sed -i 's|^Exec=sonance.*|Exec=sonance|' "$APPDIR/usr/share/applications/sonance.desktop"

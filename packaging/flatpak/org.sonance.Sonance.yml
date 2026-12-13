@@ -41,7 +41,7 @@ modules:
   - name: sonance
     buildsystem: simple
     build-commands:
-      - install -Dm755 launcher/sonance /app/bin/sonance
+      - install -Dm755 launcher/sonance /app/lib/sonance/launcher/sonance
       - install -Dm644 main.py /app/lib/sonance/main.py
       - install -Dm644 sonance.desktop /app/share/applications/org.sonance.Sonance.desktop
       - install -Dm644 assets/sonance.svg /app/share/icons/hicolor/scalable/apps/org.sonance.Sonance.svg
@@ -50,6 +50,9 @@ modules:
       - cp -r core/* /app/lib/sonance/core/
       - cp -r ui/* /app/lib/sonance/ui/
       - cp -r profiles/* /app/lib/sonance/profiles/
+      # symlink on PATH -> launcher (launcher resolves main.py relative to itself)
+      - mkdir -p /app/bin
+      - ln -sf /app/lib/sonance/launcher/sonance /app/bin/sonance
     sources:
       - type: dir
         path: .
