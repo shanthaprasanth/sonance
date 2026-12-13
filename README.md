@@ -24,6 +24,21 @@ web wrapper, and not a replacement for your sound server.
 
 ---
 
+## Screenshots
+
+Real screenshots of Sonance 0.3.0, taken from the actual application (dark
+theme):
+
+| ![Home](docs/screenshots/home.png) | ![Equalizer](docs/screenshots/equalizer.png) |
+| :---: | :---: |
+| **Home** — enhancement toggle and current setup | **Equalizer** — 10-band EQ and tone controls |
+| ![Effects](docs/screenshots/effects.png) | ![Profiles](docs/screenshots/profiles.png) |
+| **Effects** — the processing chain that actually runs | **Profiles** — built-in profiles and user presets |
+| ![Output](docs/screenshots/output.png) | ![Settings](docs/screenshots/settings.png) |
+| **Output** — output device and master volume | **Settings** — appearance, behaviour, startup and storage |
+
+---
+
 ## Features
 
 - **10-band parametric equalizer** — 31 Hz to 16 kHz, ±12 dB per band, with an
@@ -55,30 +70,6 @@ web wrapper, and not a replacement for your sound server.
   starts the Python application and is relocatable (no hardcoded install path).
 - **Wayland support** — Runs under Qt's Wayland platform plugin; theme follows
   the compositor colour scheme.
-
----
-
-## Screenshots
-
-Place actual screenshots here before releasing:
-
-```text
-docs/screenshots/home.png        # Home page – enhancement toggle + setup summary
-docs/screenshots/equalizer.png   # 10-band EQ + tone controls
-docs/screenshots/effects.png     # Processing chain
-docs/screenshots/profiles.png    # Profiles & user presets
-docs/screenshots/settings.png    # Appearance, audio, startup, shortcuts
-```
-
-```markdown
-<!-- Replace with real images:
-![Home](docs/screenshots/home.png)
-![Equalizer](docs/screenshots/equalizer.png)
-![Effects](docs/screenshots/effects.png)
-![Profiles](docs/screenshots/profiles.png)
-![Settings](docs/screenshots/settings.png)
--->
-```
 
 ---
 
